@@ -76,7 +76,7 @@ public void RegisterMenu(MenuType menuType);
 ```
 Call `RegisterMenu` twice, one for each `MenuType` if you want it to appear in both menus.
 
-## Full Menu Creation Code Example
+## Full Menu Creation Example
 The full code for mod creation should look something like this.
 ```cs
 private PreferenceSystemManager PrefManager;
