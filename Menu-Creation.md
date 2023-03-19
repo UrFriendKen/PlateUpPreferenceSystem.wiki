@@ -83,10 +83,6 @@ private PreferenceSystemManager PrefManager;
 
 protected override void OnPostActivate(KitchenMods.Mod mod)
 {
-    // For log file output so the official plateup support staff can identify if/which a mod is being used
-    LogWarning($"{MOD_GUID} v{MOD_VERSION} in use!");
-
-    base.OnPostActivate(mod);
     PrefManager = new PreferenceSystemManager(MOD_GUID, MOD_NAME);
     PrefManager
         .AddLabel("Label")
