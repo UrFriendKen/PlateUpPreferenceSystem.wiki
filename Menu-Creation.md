@@ -1,0 +1,106 @@
+# Creating The Menu
+
+## Setup
+Instantiate and cache a static instance of `PreferenceSystemManager` in `Mod.OnPostActivate(KitchenMods.Mod mod)`, passing `MOD_GUID` and `MOD_NAME` in the constructor.
+```cs
+static PreferenceSystemManager PrefManager;
+
+protected override void OnPostActivate(KitchenMods.Mod mod)
+{
+    PrefManager = new PreferenceSystemManager(MOD_GUID, MOD_NAME);
+}
+```
+
+## Available Elements
+
+### Simple Elements
+`PreferenceSystemManager` contains standard elements including:
+```cs
+public PreferenceSystemManager AddLabel(string text);
+public PreferenceSystemManager AddInfo(string text);
+public PreferenceSystemManager AddSelect(List<string> options, Action<int> on_activate, int index = 0);
+public PreferenceSystemManager AddButton(string button_text, Action<int> on_activate, int arg = 0, float scale = 1f, float padding = 0.2f);
+public PreferenceSystemManager AddPlayerRow(string username, PlayerInfo player, Action<int> on_kick, Action<int> on_remove, int arg = 0, float scale = 1f, float padding = 0.2f);
+public PreferenceSystemManager AddActionButton(string button_text, MenuAction action, ElementStyle style = ElementStyle.Default);
+public PreferenceSystemManager AddSpacer();
+```
+
+### Preference Option
+To add a preference option:
+```cs
+public PreferenceSystemManager AddOption<T>(string key, T initialValue, T[] values, string[] strings);
+```
+Currently supported preference types are
+* bool
+* int
+* float
+* string
+
+### Preference Profiles
+Profiles are now supported after `KitchenLib Beta v0.5.2`. To add a profile selector:
+```cs
+public PreferenceSystemManager AddProfileSelector();
+```
+
+### Submenu
+To start a new submenu:
+```cs
+public PreferenceSystemManager AddSubmenu(string button_text, string submenu_key, bool skip_stack = false);
+```
+When done with the submenu call:
+```cs
+public PreferenceSystemManager SubmenuDone();
+```
+
+
+## Structure
+The exact order depends on the how you want your menu to look. Here is an example.
+```cs
+PrefManager
+    .AddLabel("Label")
+    .AddInfo("Info")
+    .AddSubmenu("Submenu 1", "Submenu1")
+        .AddSubmenu("Nested Submenu", "NestedSubmenu")
+        .AddOption<bool>("boolPreference", true, new bool[] { false, true }, new string[] { "Disabled", "Enabled" })
+    .SubmenuDone()
+    .AddSubmenu("Submenu 2", "Submenu2")
+        .AddProfileSelector()
+        .AddOption<int>("intPreference", 0, new int[] { 0, 1, 2 }, new string[] { "Option 0", "Option 1", "Option 2" })
+    .SubmenuDone();
+```
+
+## Registering the menu
+For your menu to appear, you must register it. Depending on where you want your menu to appear, use the appropriate `MenuType` (`MenuType.MainMenu` or `MenuType.PauseMenu`).
+```cs
+public void RegisterMenu(MenuType menuType);
+```
+Call `RegisterMenu` twice, one for each `MenuType` if you want it to appear in both menus.
+
+## Full Menu Creation Code Example
+The full code for mod creation should look something like this.
+```cs
+private PreferenceSystemManager PrefManager;
+
+protected override void OnPostActivate(KitchenMods.Mod mod)
+{
+    // For log file output so the official plateup support staff can identify if/which a mod is being used
+    LogWarning($"{MOD_GUID} v{MOD_VERSION} in use!");
+
+    base.OnPostActivate(mod);
+    PrefManager = new PreferenceSystemManager(MOD_GUID, MOD_NAME);
+    PrefManager
+        .AddLabel("Label")
+        .AddInfo("Info")
+        .AddSubmenu("Submenu 1", "Submenu1")
+            .AddSubmenu("Nested Submenu", "NestedSubmenu")
+            .AddOption<bool>("boolPreference", true, new bool[] { false, true }, new string[] { "Disabled", "Enabled" })
+        .SubmenuDone()
+        .AddSubmenu("Submenu 2", "Submenu2")
+            .AddProfileSelector()
+            .AddOption<int>("intPreference", 0, new int[] { 0, 1, 2 }, new string[] { "Option 0", "Option 1", "Option 2" })
+        .SubmenuDone();
+
+    PrefManager.RegisterMenu(PreferenceSystemManager.MenuType.MainMenu);
+    PrefManager.RegisterMenu(PreferenceSystemManager.MenuType.PauseMenu);
+}
+```
