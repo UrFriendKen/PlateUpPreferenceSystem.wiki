@@ -1,7 +1,7 @@
 # Creating The Menu
 
 ## Setup
-Instantiate and cache a static instance of `PreferenceSystemManager` in `Mod.OnPostActivate(KitchenMods.Mod mod)`, passing `MOD_GUID` and `MOD_NAME` in the constructor.
+Instantiate and cache a **static** instance of `PreferenceSystemManager` in `Mod.OnPostActivate(KitchenMods.Mod mod)`, passing `MOD_GUID` and `MOD_NAME` in the constructor.
 ```cs
 static PreferenceSystemManager PrefManager;
 
