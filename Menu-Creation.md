@@ -49,8 +49,6 @@ Profiles are now supported after `KitchenLib Beta v0.5.2`. To add a profile sele
 public PreferenceSystemManager AddProfileSelector();
 ```
 
-
-
 ### Submenu
 To start a new submenu:
 ```cs
@@ -60,6 +58,12 @@ When done with the submenu call:
 ```cs
 public PreferenceSystemManager SubmenuDone();
 ```
+
+If you want to point the submenu button to a custom menu you have declared separately instead:
+```cs
+public PreferenceSystemManager AddSelfRegisteredSubmenu<TMain, TPause>(string button_text, bool skip_stack = false) where TMain : Menu<MainMenuAction> where TPause : Menu<PauseMenuAction>
+```
+You will need to register the menus instances into GameData yourself, perhaps with KitchenLib.Event Events
 
 
 ## Structure
