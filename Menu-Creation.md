@@ -30,6 +30,13 @@ To add a preference option:
 ```cs
 public PreferenceSystemManager AddOption<T>(string key, T initialValue, T[] values, string[] strings);
 ```
+
+Alternatively, you can create properties instead of options if you do not want the preference to be modified by the user.
+```cs
+public PreferenceSystemManager AddProperty<T>(string key, T initialValue, bool doLoad = false);
+```
+Optional parameter `doLoad` needs to be set to `true` if and only if you are doing AddProperty after running RegisterMenu. Otherwise, leave it as default.
+
 Currently supported preference types are
 * bool
 * int
@@ -41,6 +48,8 @@ Profiles are now supported after `KitchenLib Beta v0.5.2`. To add a profile sele
 ```cs
 public PreferenceSystemManager AddProfileSelector();
 ```
+
+
 
 ### Submenu
 To start a new submenu:
