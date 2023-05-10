@@ -35,7 +35,7 @@ Alternatively, you can create properties instead of options if you do not want t
 ```cs
 public PreferenceSystemManager AddProperty<T>(string key, T initialValue, bool doLoad = false);
 ```
-Optional parameter `doLoad` needs to be set to `true` if and only if you are doing AddProperty after running RegisterMenu. Otherwise, leave it as default.
+Optional parameter `doLoad` needs to be set to `true` if and only if you are doing AddProperty after running RegisterMenu. Otherwise, leave it as default. If you fail to do so, properties you have registered will not be properly loaded after the game is restarted.
 
 Currently supported preference types are
 * bool
@@ -63,7 +63,7 @@ If you want to point the submenu button to a custom menu you have declared separ
 ```cs
 public PreferenceSystemManager AddSelfRegisteredSubmenu<TMain, TPause>(string button_text, bool skip_stack = false) where TMain : Menu<MainMenuAction> where TPause : Menu<PauseMenuAction>
 ```
-You will need to register the menus instances into GameData yourself, perhaps with KitchenLib.Event Events
+You will need to register the menus instances into GameData yourself, perhaps with `KitchenLib.Event` Events
 
 
 ## Structure
