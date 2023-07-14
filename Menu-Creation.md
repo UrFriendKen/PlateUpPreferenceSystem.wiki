@@ -65,6 +65,17 @@ public PreferenceSystemManager AddSelfRegisteredSubmenu<TMain, TPause>(string bu
 ```
 You will need to register the menus instances into GameData yourself, perhaps with `KitchenLib.Event` Events
 
+### Conditionally Hide Menu Elements
+Begin a conditional block with:
+```cs
+public PreferenceSystemManager AddConditionalBlocker(Func<bool> shouldBlock);
+```
+End the block with:
+```cs
+public PreferenceSystemManager ConditionalBlockerDone();
+```
+All elements within the block will be hidden or visible depending on the return value of the `shouldBlock` function you define.
+Conditional blocks can be nested if desired.
 
 ## Structure
 The exact order depends on the how you want your menu to look. Here is an example.
