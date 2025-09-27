@@ -110,6 +110,20 @@ public PreferenceSystemManager ConditionalBlockerDone();
 All elements within the block will be hidden or visible depending on the return value of the `shouldBlock` function you define.
 Conditional blocks can be nested if desired.
 
+#### Showing different preferences to host and client
+
+To simplify conditional blocking based on host status:
+
+```cs
+public PreferenceSystemManager AddHostStatusConditionalBlocker(bool block_if_host = false, bool block_if_client = true)
+```
+
+By default, all elements within the block will be hidden for clients and visible for the host. You can change the default parameters to alter this behavior. Then similarly, end the block with:
+
+```cs
+public PreferenceSystemManager ConditionalBlockerDone();
+```
+
 ### Adding Pagination
 
 Only one page selector is allowed in each submenu. The page selector must be the first selectable element that is added.
